@@ -114,10 +114,6 @@ Enhancement suggestions are tracked as [GitHub issues](https://github.com/AresVa
 - You may want to **include screenshots or screen recordings** which help you demonstrate the steps or point out the part which the suggestion is related to. You can use [LICEcap](https://www.cockos.com/licecap/) to record GIFs on macOS and Windows, and the built-in [screen recorder in GNOME](https://help.gnome.org/users/gnome-help/stable/screen-shot-record.html.en) or [SimpleScreenRecorder](https://github.com/MaartenBaert/ssr) on Linux. <!-- this should only be included if the project has a GUI -->
 - **Explain why this enhancement would be useful** to most Artemis users. You may also want to point out the other projects that solved it better and which could serve as inspiration.
 
-> [!IMPORTANT]
-> AI-Assisted Contributions
-> Urgent content that requires immediate user focus due to possible risks.
-
 ## AI-Assisted Contributions
 
 While you are welcome to use AI tools in your developement workflow, **you are fully responsible for every line of code, documentation, or issue description you submit.**
