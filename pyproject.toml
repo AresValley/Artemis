@@ -44,7 +44,6 @@ sources = [
 test_sources = [
 ]
 requires = [
-    "PySide6-Essentials~=6.8"
 ]
 test_requires = [
 ]

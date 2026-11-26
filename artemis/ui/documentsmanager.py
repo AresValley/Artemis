@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtCore import QObject, Signal, Slot
@@ -99,12 +100,23 @@ class UIdocumentsmanager(QObject):
         self.load_documents_list()
 
 
+    def _resolve_media_path(self, doc_id: str, extension: str) -> Path:
+        if not doc_id or not extension:
+            raise ValueError("Invalid document ID or extension")
+        media_dir = self._parent.loaded_db.media_dir.resolve()
+        target_path = (media_dir / f"{doc_id}.{extension}").resolve()
+        if target_path.parent != media_dir:
+            raise ValueError("Access denied: Invalid document path")
+        return target_path
+
+
     @Slot(str, str)
     def open_doc(self, doc_id, extension):
         """ Open the selected document with the proper system application (if any)
         """
         try:
-            open_file(self._parent.loaded_db.media_dir / f'{doc_id}.{extension}')
+            target_path = self._resolve_media_path(str(doc_id), str(extension))
+            open_file(target_path)
         except Exception as e:
             self.close_ui.emit()
             self._parent.dialog_popup(
@@ -118,8 +130,10 @@ class UIdocumentsmanager(QObject):
     def delete_doc(self, doc_id, doc_extension, doc_type, doc_preview):
         """ Delete the selected document
         """
-        doc_file_name = f'{doc_id}.{doc_extension}'
-        doc_file_path = self._parent.loaded_db.media_dir / doc_file_name
+        try:
+            doc_file_path = self._resolve_media_path(str(doc_id), str(doc_extension))
+        except ValueError:
+            return
         
         self._parent.loaded_sig.delete_document(doc_id)
         
